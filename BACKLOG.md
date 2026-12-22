@@ -1,6 +1,6 @@
 # Habit Garden — Backlog
 
-**Last updated:** 2026-12-21
+**Last updated:** 2026-12-22
 **Single source of truth.** All prior FEATURES_*.md and FEATURE_REVIEW_*.md documents are historical context, not active plans.
 
 ---
@@ -9,11 +9,11 @@
 
 | Metric | Value |
 |--------|-------|
-| App code | ~780 lines across 13 source files |
+| App code | ~1,358 lines across 13 source files (incl. CSS) |
 | Working features | Create, edit, archive/unarchive, delete, 14-day grid, streaks, optimistic UI, toast errors |
-| Known bugs | 7 (see below) |
-| Planning documents | 45 |
-| Feature proposals | 164 |
+| Known bugs | 8 (see below) |
+| Planning documents | 46 |
+| Feature proposals | 169 |
 | Proposals implemented | 0 |
 
 ---
@@ -31,6 +31,7 @@ Fix these before building features.
 | B5 | Unused `src/assets/hero.png` committed | Low | `src/assets/` | Delete file |
 | B6 | Coverage output directories committed to repo | Low | `server/cov-out/`, `server/coverage/` | Add to .gitignore, remove |
 | B7 | Optimistic rollback captures stale state snapshots — rapid toggles can lose data | **High** | `src/hooks/useHabits.ts:75` | Use functional undo (re-toggle) instead of snapshot restore |
+| B8 | `showToast` timer leak — stacking timeouts cause early toast dismissal | Medium | `src/hooks/useHabits.ts:13-16` | Store timeout ref, cancel previous on new toast |
 
 ---
 
@@ -38,43 +39,48 @@ Fix these before building features.
 
 Ordered by impact-to-effort ratio. Each item is independent — no blockers between them.
 
-### Tier 1 — Critical fixes & safety (1.5 hours)
+### Tier 1 — Critical fixes & safety (1.75 hours)
 
 | # | Item | Source | Effort |
 |---|------|--------|--------|
 | 1 | Fix timezone bug (UTC→local) | B1 | 15 min |
 | 2 | Fix optimistic rollback race condition | KK3 (Dec 21 review) | 15 min |
-| 3 | Write-ahead backup + atomic writes for server data | JJ4 | 15 min |
-| 4 | Stale tab detection — re-evaluate today on `visibilitychange` | KK1 (Dec 21 review) | 20 min |
-| 5 | Add aria-labels to day cells | B3 | 15 min |
+| 3 | Silent data wipe prevention — distinguish missing file from corruption | LL3 (Dec 22 review) | 10 min |
+| 4 | Write-ahead backup + atomic writes for server data | JJ4 | 15 min |
+| 5 | Stale tab detection — re-evaluate today on `visibilitychange` | KK1 (Dec 21 review) | 20 min |
+| 6 | Add aria-labels to day cells | B3 | 15 min |
+| 7 | Toast timer fix + success feedback | LL5 (Dec 22 review) | 20 min |
 
-### Tier 2 — High-impact quick wins (2.5 hours)
+### Tier 2 — High-impact quick wins (3.25 hours)
 
 | # | Item | Source | Effort |
 |---|------|--------|--------|
-| 6 | Habit-colored completion cells — use habit's color in checked day cells | KK2 (Dec 21 review) | 25 min |
-| 7 | Temporal momentum fade — older completions gradually dim | KK4 (Dec 21 review) | 20 min |
-| 8 | Habit age awareness — dim cells before habit existed, block pre-creation toggling | JJ2 | 20 min |
-| 9 | Search & filter bar above habit table | II1 | 20 min |
-| 10 | Date range navigator — arrows to scroll the 14-day window through history | JJ1 | 30 min |
-| 11 | Streak personal best — show all-time best alongside current streak | JJ3 | 45 min |
+| 8 | Day-of-week column identifiers + weekend shading | LL1 (Dec 22 review) | 15 min |
+| 9 | Habit-colored completion cells — use habit's color in checked day cells | KK2 (Dec 21 review) | 25 min |
+| 10 | Completion rate metric — percentage alongside streak | LL4 (Dec 22 review) | 25 min |
+| 11 | Temporal momentum fade — older completions gradually dim | KK4 (Dec 21 review) | 20 min |
+| 12 | Habit age awareness — dim cells before habit existed, block pre-creation toggling | JJ2 | 20 min |
+| 13 | Search & filter bar above habit table | II1 | 20 min |
+| 14 | Weekly habit grid view — show week columns for weekly habits | LL2 (Dec 22 review) | 45 min |
+| 15 | Date range navigator — arrows to scroll the 14-day window through history | JJ1 | 30 min |
+| 16 | Streak personal best — show all-time best alongside current streak | JJ3 | 45 min |
 
 ### Tier 3 — Meaningful features (4.5 hours)
 
 | # | Item | Source | Effort |
 |---|------|--------|--------|
-| 12 | Progressive inline onboarding — guided first-run with suggestion chips | KK5 (Dec 21 review) | 1 hr |
-| 13 | Responsive grid — 7-day view on mobile, larger touch targets | JJ5 | 30 min |
-| 14 | Batch "check in" for today (one-click complete all remaining) | II4 | 1 hr |
-| 15 | Export/Import data (JSON download + upload restore) | GG2 | 2 hr |
+| 17 | Progressive inline onboarding — guided first-run with suggestion chips | KK5 (Dec 21 review) | 1 hr |
+| 18 | Responsive grid — 7-day view on mobile, larger touch targets | JJ5 | 30 min |
+| 19 | Batch "check in" for today (one-click complete all remaining) | II4 | 1 hr |
+| 20 | Export/Import data (JSON download + upload restore) | GG2 | 2 hr |
 
 ### Tier 4 — Model upgrades (9 hours, defer until Tiers 1–3 complete)
 
 | # | Item | Source | Effort |
 |---|------|--------|--------|
-| 16 | Flexible frequency targets (`{period, target}` replaces daily/weekly) | HH1 | 3 hr |
-| 17 | Habit lifecycle states (active/paused/completed/abandoned) | HH3 | 2 hr |
-| 18 | Completion metadata (quality 1-3, notes per completion) | HH2 | 4 hr |
+| 21 | Flexible frequency targets (`{period, target}` replaces daily/weekly) | HH1 | 3 hr |
+| 22 | Habit lifecycle states (active/paused/completed/abandoned) | HH3 | 2 hr |
+| 23 | Completion metadata (quality 1-3, notes per completion) | HH2 | 4 hr |
 
 ### Parked (good ideas, not yet prioritized)
 
@@ -84,29 +90,29 @@ Ordered by impact-to-effort ratio. Each item is independent — no blockers betw
 - II3: Completion audio feedback (30 min)
 - FF1: Manual habit ordering (1.5 hr)
 
-**Total queued: ~17.5 hours.** Tier 1 is ~1.5 hours of correctness/safety fixes. Tiers 1+2 combined are ~4 hours that transform the grid from a monochrome binary display into a visually rich, scannable, temporally-aware tracker.
+**Total queued: ~19.5 hours.** Tier 1 is ~1.75 hours of correctness/safety fixes. Tiers 1+2 combined are ~5 hours that transform the app from a monochrome binary grid into a rhythm-aware, temporally-rich, forgiving tracker.
 
 ---
 
 ## Parked
 
-Revisit after items 1-18 ship. Each listed once regardless of how many times proposed.
+Revisit after items 1-23 ship. Each listed once regardless of how many times proposed.
 
 | Feature | Times proposed | Why parked |
 |---------|--------------|-----------|
-| Streak forgiveness / rest days | 8 | Needs flexible frequency (item 16) first |
+| Streak forgiveness / rest days | 8 | Needs flexible frequency (item 21) first |
 | Undo toast | 4 | Nice UX but not blocking anything |
 | Templates / starter packs | 7 | Needs more habits to have patterns worth templating |
-| Today-focused quick check-in view | 6 | Batch check-in (item 14) covers the core need |
+| Today-focused quick check-in view | 6 | Batch check-in (item 19) covers the core need |
 | Anti-habits / avoidance tracking | 3 | Different data model, revisit after model upgrades |
-| Heatmap / calendar view | 5 | Needs completion metadata (item 18) to be useful |
-| Habit categories / tags | 4 | Search (item 9) covers finding; categories add complexity |
+| Heatmap / calendar view | 5 | Needs completion metadata (item 23) to be useful |
+| Habit categories / tags | 4 | Search (item 13) covers finding; categories add complexity |
 | PWA / offline support | 1 | Large scope, separate effort |
 | Habit stacking / chains | 4 | Complex, low value until there are more habits |
-| Momentum decay sparkline | 2 | Temporal fade (item 7) covers this more elegantly |
-| Compound progress (cumulative tallies) | 1 | Needs completion metadata (item 18) first |
-| Weekly rhythm score | 1 | Needs flexible frequency (item 16) to be meaningful |
-| Ghost Mode (overlay 28-day-ago completions) | 1 | Date range navigator (item 10) covers historical review more flexibly |
+| Momentum decay sparkline | 2 | Temporal fade (item 11) covers this more elegantly |
+| Compound progress (cumulative tallies) | 1 | Needs completion metadata (item 23) first |
+| Weekly rhythm score | 1 | Needs flexible frequency (item 21) to be meaningful |
+| Ghost Mode (overlay 28-day-ago completions) | 1 | Date range navigator (item 15) covers historical review more flexibly |
 
 ---
 
@@ -125,4 +131,4 @@ Over-engineered for a ~780-line app, or solve problems at a scale that doesn't e
 
 ---
 
-*If you're reading this and deciding what to do next: items 1-5 are ~1.5 hours of safety fixes that prevent real data loss. Items 6-7 are ~45 minutes that make the grid visually meaningful for the first time. Those 7 items combined would be the most impactful first sprint this project could run.*
+*If you're reading this and deciding what to do next: items 1-7 are ~1.75 hours of safety fixes that prevent real data loss and fix existing bugs. Items 8-10 are ~1 hour that make the grid rhythm-aware and add a forgiving metric. Those 10 items combined would be the most impactful first sprint this project could run.*
