@@ -1,6 +1,6 @@
 # Habit Garden — Backlog
 
-**Last updated:** 2026-12-24
+**Last updated:** 2026-12-25
 **Single source of truth.** All prior FEATURES_*.md and FEATURE_REVIEW_*.md documents are historical context, not active plans.
 
 ---
@@ -12,8 +12,8 @@
 | App code | ~1,358 lines across 13 source files (incl. CSS) |
 | Working features | Create, edit, archive/unarchive, delete, 14-day grid, streaks, optimistic UI, toast errors |
 | Known bugs | 10 (see below) |
-| Planning documents | 47 |
-| Feature proposals | 177 |
+| Planning documents | 48 |
+| Feature proposals | 180 |
 | Proposals implemented | 0 |
 
 ---
@@ -69,28 +69,31 @@ Ordered by impact-to-effort ratio. Each item is independent — no blockers betw
 | 17 | Temporal momentum fade — older completions gradually dim | KK4 (Dec 21 review) | 20 min |
 | 18 | Habit age awareness — dim cells before habit existed, block pre-creation toggling | JJ2 | 20 min |
 | 19 | Search & filter bar above habit table | II1 | 20 min |
-| 20 | Weekly habit grid view — show week columns for weekly habits | LL2 (Dec 22 review) | 45 min |
-| 21 | Date range navigator — arrows to scroll the 14-day window through history | JJ1 | 30 min |
-| 22 | Streak personal best — show all-time best alongside current streak | JJ3 | 45 min |
-| 23 | Rapid toggle debounce — prevent server/client divergence on fast clicks | MM5 (Dec 23 review) | 20 min |
-| 24 | Cross-tab sync via BroadcastChannel | MM3 (Dec 23 review) | 20 min |
+| 20 | Manual habit reordering — up/down arrows, sortOrder field | OO1 (Dec 25 review) | 45 min |
+| 21 | Weekly habit grid view — show week columns for weekly habits | LL2 (Dec 22 review) | 45 min |
+| 22 | Date range navigator — arrows to scroll the 14-day window through history | JJ1 | 30 min |
+| 23 | Streak personal best — show all-time best alongside current streak | JJ3 | 45 min |
+| 24 | Rapid toggle debounce — prevent server/client divergence on fast clicks | MM5 (Dec 23 review) | 20 min |
+| 25 | Cross-tab sync via BroadcastChannel | MM3 (Dec 23 review) | 20 min |
 
-### Tier 3 — Meaningful features (4.5 hours)
+### Tier 3 — Meaningful features (7 hours)
 
 | # | Item | Source | Effort |
 |---|------|--------|--------|
-| 25 | Progressive inline onboarding — guided first-run with suggestion chips | KK5 (Dec 21 review) | 1 hr |
-| 26 | Responsive grid — 7-day view on mobile, larger touch targets | JJ5 | 30 min |
-| 27 | Batch "check in" for today (one-click complete all remaining) | II4 | 1 hr |
-| 28 | Export/Import data (JSON download + upload restore) | GG2 | 2 hr |
+| 26 | Progressive inline onboarding — guided first-run with suggestion chips | KK5 (Dec 21 review) | 1 hr |
+| 27 | Responsive grid — 7-day view on mobile, larger touch targets | JJ5 | 30 min |
+| 28 | Intentional day skip — mark days as "skipped" to preserve streaks | OO2 (Dec 25 review) | 1.5 hr |
+| 29 | Streak freeze / grace days — N misses before streak breaks (requires OO2) | OO3 (Dec 25 review) | 1 hr |
+| 30 | Batch "check in" for today (one-click complete all remaining) | II4 | 1 hr |
+| 31 | Export/Import data (JSON download + upload restore) | GG2 | 2 hr |
 
 ### Tier 4 — Model upgrades (9 hours, defer until Tiers 1–3 complete)
 
 | # | Item | Source | Effort |
 |---|------|--------|--------|
-| 29 | Flexible frequency targets (`{period, target}` replaces daily/weekly) | HH1 | 3 hr |
-| 30 | Habit lifecycle states (active/paused/completed/abandoned) | HH3 | 2 hr |
-| 31 | Completion metadata (quality 1-3, notes per completion) | HH2 | 4 hr |
+| 32 | Flexible frequency targets (`{period, target}` replaces daily/weekly) | HH1 | 3 hr |
+| 33 | Habit lifecycle states (active/paused/completed/abandoned) | HH3 | 2 hr |
+| 34 | Completion metadata (quality 1-3, notes per completion) | HH2 | 4 hr |
 
 ### Parked (good ideas, not yet prioritized)
 
