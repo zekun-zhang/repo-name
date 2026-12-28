@@ -1,6 +1,6 @@
 # Habit Garden — Backlog
 
-**Last updated:** 2026-12-27
+**Last updated:** 2026-12-28
 **Single source of truth.** All prior FEATURES_*.md and FEATURE_REVIEW_*.md documents are historical context, not active plans.
 
 ---
@@ -12,8 +12,8 @@
 | App code | ~1,358 lines across 13 source files (incl. CSS) |
 | Working features | Create, edit, archive/unarchive, delete, 14-day grid, streaks, optimistic UI, toast errors |
 | Known bugs | 10 (see below) |
-| Planning documents | 50 |
-| Feature proposals | 193 |
+| Planning documents | 51 |
+| Feature proposals | 196 |
 | Proposals implemented | 0 |
 
 ---
@@ -87,25 +87,28 @@ Ordered by impact-to-effort ratio. Each item is independent — no blockers betw
 | 35 | Streak personal best — show all-time best alongside current streak | JJ3 | 45 min |
 | 36 | Rapid toggle debounce — prevent server/client divergence on fast clicks | MM5 (Dec 23 review) | 20 min |
 | 37 | Cross-tab sync via BroadcastChannel | MM3 (Dec 23 review) | 20 min |
+| 38 | Completion velocity arrows (↑↗→↘↓) — 7-day vs prior 7-day trend indicator | RR1 (Dec 28 review) | 10 min |
+| 39 | Keyboard quick-check — press 1-9 to toggle Nth habit for today | RR3 (Dec 28 review) | 15 min |
 
-### Tier 3 — Meaningful features (7 hours)
+### Tier 3 — Meaningful features (7.4 hours)
 
 | # | Item | Source | Effort |
 |---|------|--------|--------|
-| 38 | Progressive inline onboarding — guided first-run with suggestion chips | KK5 (Dec 21 review) | 1 hr |
-| 39 | Responsive grid — 7-day view on mobile, larger touch targets | JJ5 | 30 min |
-| 40 | Intentional day skip — mark days as "skipped" to preserve streaks | OO2 (Dec 25 review) | 1.5 hr |
-| 41 | Streak freeze / grace days — N misses before streak breaks (requires OO2) | OO3 (Dec 25 review) | 1 hr |
-| 42 | Batch "check in" for today (one-click complete all remaining) | II4 | 1 hr |
-| 43 | Export/Import data (JSON download + upload restore) | GG2 | 2 hr |
+| 40 | Progressive inline onboarding — guided first-run with suggestion chips | KK5 (Dec 21 review) | 1 hr |
+| 41 | Responsive grid — 7-day view on mobile, larger touch targets | JJ5 | 30 min |
+| 42 | Intentional day skip — mark days as "skipped" to preserve streaks | OO2 (Dec 25 review) | 1.5 hr |
+| 43 | Streak freeze / grace days — N misses before streak breaks (requires OO2) | OO3 (Dec 25 review) | 1 hr |
+| 44 | Habit graduation — celebrate + retire habits with 60+ day streaks | RR2 (Dec 28 review) | 25 min |
+| 45 | Batch "check in" for today (one-click complete all remaining) | II4 | 1 hr |
+| 46 | Export/Import data (JSON download + upload restore) | GG2 | 2 hr |
 
 ### Tier 4 — Model upgrades (9 hours, defer until Tiers 1–3 complete)
 
 | # | Item | Source | Effort |
 |---|------|--------|--------|
-| 44 | Flexible frequency targets (`{period, target}` replaces daily/weekly) | HH1 | 3 hr |
-| 45 | Habit lifecycle states (active/paused/completed/abandoned) | HH3 | 2 hr |
-| 46 | Completion metadata (quality 1-3, notes per completion) | HH2 | 4 hr |
+| 47 | Flexible frequency targets (`{period, target}` replaces daily/weekly) | HH1 | 3 hr |
+| 48 | Habit lifecycle states (active/paused/completed/abandoned) | HH3 | 2 hr |
+| 49 | Completion metadata (quality 1-3, notes per completion) | HH2 | 4 hr |
 
 ### Parked (good ideas, not yet prioritized)
 
@@ -115,7 +118,7 @@ Ordered by impact-to-effort ratio. Each item is independent — no blockers betw
 - II3: Completion audio feedback (30 min)
 - FF1: Manual habit ordering (1.5 hr)
 
-**Total queued: ~26.8 hours.** Tier 1 is ~3.6 hours of correctness/safety fixes. Tiers 1+2 combined are ~10.8 hours that transform the app from a monochrome binary grid into a rhythm-aware, temporally-rich, forgiving tracker with ambient progress awareness.
+**Total queued: ~27.6 hours.** Tier 1 is ~3.15 hours of correctness/safety fixes. Tiers 1+2 combined are ~11.2 hours that transform the app from a monochrome binary grid into a rhythm-aware, temporally-rich, forgiving tracker with ambient progress awareness.
 
 ---
 
