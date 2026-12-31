@@ -37,6 +37,9 @@ export function HabitRow({
       ? `${streak} week${streak === 1 ? '' : 's'}`
       : `${streak} day${streak === 1 ? '' : 's'}`
 
+  const completedInWindow = past14Days.filter((d) => dates.includes(d)).length
+  const completionRate = Math.round((completedInWindow / past14Days.length) * 100)
+
   function startEdit() {
     setEditName(habit.name)
     setEditFrequency(habit.frequency)
@@ -126,6 +129,7 @@ export function HabitRow({
       </td>
       <td>
         <span className="streak-pill">{streakLabel}</span>
+        <span className="rate-pill">{completionRate}%</span>
       </td>
       {past14Days.map((d) => {
         const checked = dates.includes(d)

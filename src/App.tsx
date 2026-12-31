@@ -1,5 +1,6 @@
 import './App.css'
 import { useHabits } from './hooks/useHabits'
+import { DailyProgress } from './components/DailyProgress'
 import { HabitForm } from './components/HabitForm'
 import { HabitTable } from './components/HabitTable'
 import { todayISO, generatePastNDays } from './utils'
@@ -63,6 +64,8 @@ function App() {
         </div>
         <div className="today-pill">{today}</div>
       </header>
+
+      <DailyProgress habits={habits} logs={logs} today={today} />
 
       <main className="layout">
         <HabitForm onAdd={addHabit} />
