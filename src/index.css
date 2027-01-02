@@ -1,9 +1,1 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-}
+/* App.css is the canonical stylesheet — this file kept intentionally empty */

@@ -2,19 +2,21 @@ import { useState } from 'react'
 import type { Frequency } from '../types'
 
 type Props = {
-  onAdd: (name: string, frequency: Frequency, color: string) => void
+  onAdd: (name: string, frequency: Frequency, color: string, anchor: string) => void
 }
 
 export function HabitForm({ onAdd }: Props) {
   const [name, setName] = useState('')
   const [frequency, setFrequency] = useState<Frequency>('daily')
   const [color, setColor] = useState('#6366f1')
+  const [anchor, setAnchor] = useState('')
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!name.trim()) return
-    onAdd(name, frequency, color)
+    onAdd(name, frequency, color, anchor)
     setName('')
+    setAnchor('')
   }
 
   return (
@@ -28,6 +30,15 @@ export function HabitForm({ onAdd }: Props) {
             placeholder="e.g. Read 10 pages"
             value={name}
             onChange={(e) => setName(e.target.value)}
+          />
+        </div>
+        <div className="field">
+          <label>Why I do this (optional)</label>
+          <input
+            type="text"
+            placeholder="e.g. To feel calm and focused"
+            value={anchor}
+            onChange={(e) => setAnchor(e.target.value)}
           />
         </div>
         <div className="field-row">

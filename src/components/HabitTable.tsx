@@ -9,7 +9,7 @@ type Props = {
   onToggle: (habitId: string, date: string) => void
   onEdit: (
     habitId: string,
-    fields: { name?: string; frequency?: Frequency; color?: string },
+    fields: { name?: string; frequency?: Frequency; color?: string; anchor?: string },
   ) => void
   onArchive: (habitId: string) => void
   onDelete: (habitId: string) => void

@@ -7,6 +7,7 @@ export type Habit = {
   color: string
   createdAt: string
   archived: boolean
+  anchor?: string
 }
 
 export type HabitLog = {

@@ -47,6 +47,12 @@ function createApp(options = {}) {
     if (body.color && !HEX_COLOR.test(body.color)) {
       return 'color must be a valid hex color (e.g. #6366f1)'
     }
+    if (body.anchor !== undefined && typeof body.anchor !== 'string') {
+      return 'anchor must be a string'
+    }
+    if (body.anchor && body.anchor.length > 200) {
+      return 'anchor must be 200 chars or fewer'
+    }
     return null
   }
 
@@ -62,6 +68,12 @@ function createApp(options = {}) {
     }
     if (body.color !== undefined && !HEX_COLOR.test(body.color)) {
       return 'color must be a valid hex color (e.g. #6366f1)'
+    }
+    if (body.anchor !== undefined && typeof body.anchor !== 'string') {
+      return 'anchor must be a string'
+    }
+    if (body.anchor !== undefined && body.anchor.length > 200) {
+      return 'anchor must be 200 chars or fewer'
     }
     return null
   }
@@ -82,6 +94,7 @@ function createApp(options = {}) {
       color: req.body.color || '#6366f1',
       createdAt: req.body.createdAt || new Date().toISOString(),
       archived: false,
+      anchor: req.body.anchor || '',
     }
 
     await withLock(async () => {
@@ -107,6 +120,7 @@ function createApp(options = {}) {
       if (req.body.name !== undefined) habit.name = req.body.name.trim()
       if (req.body.frequency !== undefined) habit.frequency = req.body.frequency
       if (req.body.color !== undefined) habit.color = req.body.color
+      if (req.body.anchor !== undefined) habit.anchor = req.body.anchor
       data.habits[idx] = habit
       updated = habit
       await writeData(data)

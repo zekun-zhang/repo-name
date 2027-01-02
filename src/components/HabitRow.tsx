@@ -10,7 +10,7 @@ type Props = {
   onToggle: (habitId: string, date: string) => void
   onEdit: (
     habitId: string,
-    fields: { name?: string; frequency?: Frequency; color?: string },
+    fields: { name?: string; frequency?: Frequency; color?: string; anchor?: string },
   ) => void
   onArchive: (habitId: string) => void
   onDelete: (habitId: string) => void
@@ -30,7 +30,9 @@ export function HabitRow({
   const [editName, setEditName] = useState(habit.name)
   const [editFrequency, setEditFrequency] = useState<Frequency>(habit.frequency)
   const [editColor, setEditColor] = useState(habit.color)
+  const [editAnchor, setEditAnchor] = useState(habit.anchor ?? '')
 
+  const last7 = past14Days.slice(-7)
   const streak = calculateStreak(dates, habit.frequency)
   const streakLabel =
     habit.frequency === 'weekly'
@@ -41,6 +43,7 @@ export function HabitRow({
     setEditName(habit.name)
     setEditFrequency(habit.frequency)
     setEditColor(habit.color)
+    setEditAnchor(habit.anchor ?? '')
     setEditing(true)
   }
 
@@ -50,6 +53,7 @@ export function HabitRow({
       name: editName.trim(),
       frequency: editFrequency,
       color: editColor,
+      anchor: editAnchor.trim(),
     })
     setEditing(false)
   }
@@ -88,6 +92,17 @@ export function HabitRow({
               value={editColor}
               onChange={(e) => setEditColor(e.target.value)}
             />
+            <input
+              type="text"
+              className="edit-name-input edit-anchor-input"
+              placeholder="Why I do this..."
+              value={editAnchor}
+              onChange={(e) => setEditAnchor(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') saveEdit()
+                if (e.key === 'Escape') cancelEdit()
+              }}
+            />
             <button
               type="button"
               className="ghost-button save-btn"
@@ -121,11 +136,25 @@ export function HabitRow({
             <div className="habit-meta">
               {habit.frequency === 'daily' ? 'Daily' : 'Weekly goal'}
             </div>
+            {habit.anchor && (
+              <div className="habit-anchor">{habit.anchor}</div>
+            )}
           </div>
         </div>
       </td>
       <td>
-        <span className="streak-pill">{streakLabel}</span>
+        <div className="streak-column">
+          <span className="streak-pill">{streakLabel}</span>
+          <div className="sparkline" aria-label="Last 7 days">
+            {last7.map((d) => (
+              <span
+                key={d}
+                className={`spark-dot${dates.includes(d) ? ' spark-hit' : ''}`}
+                style={dates.includes(d) ? { backgroundColor: habit.color } : undefined}
+              />
+            ))}
+          </div>
+        </div>
       </td>
       {past14Days.map((d) => {
         const checked = dates.includes(d)
